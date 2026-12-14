@@ -151,7 +151,7 @@ Export contents vary by tool and available asset data. Copy the relevant package
 
 ### Requirements
 
-- Unreal Engine 5.5
+- Unreal Engine 5.5 (untested on other versions)
 - Visual Studio C++ build tools compatible with UE5.5
 - Call of Duty: Black Ops III Mod Tools
 
