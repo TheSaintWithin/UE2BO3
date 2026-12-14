@@ -1,367 +1,123 @@
-CoDExport — Unreal Engine to Black Ops III Asset Exporter
+# CoDExport — Unreal Engine to Black Ops III Asset Exporter
 
-Version: v0.4.2
-Supported Engine: Unreal Engine 5.5
-Target Game: Call of Duty: Black Ops III – Mod Tools
+![Version](https://img.shields.io/badge/version-0.4.2-blue) ![Unreal Engine](https://img.shields.io/badge/Unreal%20Engine-5.5-black) ![Status](https://img.shields.io/badge/status-active%20development-orange)
 
-Overview
+CoDExport is an all-in-one Unreal Engine 5 editor plugin designed to streamline asset porting into **Call of Duty: Black Ops III Mod Tools**. Export geometry, textures and GDT definitions directly from Unreal Engine, without requiring Maya for native XMODEL_BIN conversion.
 
-CoDExport is an all-in-one Unreal Engine 5 editor plugin designed to streamline the process of porting assets directly into Black Ops III Mod Tools.
+## Tools
 
-The plugin eliminates many of the manual steps traditionally required when exporting assets through Maya, converting textures, creating materials and configuring GDT files in Asset Property Editor (APE).
+All three tools are accessible through the dedicated CoDExport toolbar or top-level menu.
 
-CoDExport provides three dedicated tools accessible through a unified toolbar within Unreal Engine:
+| Tool | Purpose |
+| --- | --- |
+| Decal Exporter | Convert decals into textured static mesh assets. |
+| Static Mesh Exporter | Export models, materials, textures and optional LODs. |
+| Texture Porter | Generate BO3 brush materials from Unreal materials and texture sets. |
 
-Decal Exporter
+## Decal Exporter
 
-Static Mesh Exporter
+- Single and batch decal conversion into flat textured static meshes.
+- Native XMODEL_BIN export; optional FBX and OBJ/MTL for external editing.
+- Automatic UV generation and PNG material baking.
+- Transparency retained in the base colour alpha channel, without separate opacity or transparency files.
+- Estimated height-map generation and fallback normal-map generation.
+- Automatic exclusion of 1×1 textures.
+- Automatic XModel, material and named image GDT definitions, with one shared GDT per batch.
+- Custom GDT and package folder names.
+- Zero position and rotation while preserving original decal dimensions.
+- BO3-compatible `lit_transparent` materials and static decal sorting.
 
-Texture Porter
+Available categories: water, oil, blood, foliage, cracks, dirt, mud, rust, damage, grime, paint, graffiti, stains, debris, snow and other. The selected category is included in generated asset names.
 
-All three tools support automated asset naming, texture processing, GDT generation and organised export packages designed for Black Ops III.
+## Static Mesh Exporter
 
-Decal Exporter
+- Single and batch exports from the World Outliner or Content Browser.
+- Native XMODEL_BIN version 7 generation.
+- Original triangulated render geometry, UV0, vertex normals and vertex colours.
+- Multiple material slots and actor material overrides.
+- Original mesh pivot preservation and centimetre-to-inch conversion.
+- Automatic material baking, PNG generation and GDT registration.
+- Opaque and transparent material detection.
+- Custom asset prefixes and suffixes.
+- Automatic surface prediction with concrete as the fallback.
+- Surface-dependent custom gloss settings, with conservative non-liquid maximum values of 4–6.
+- Organised BO3 export packages.
 
-Convert Unreal Engine decals into textured static meshes ready for use in Black Ops III Radiant.
+### Optional LOD Export
 
-Features
+Export up to eight available render LODs per model. Only existing LODs are exported, sharing their material and texture assets. The GDT automatically assigns the corresponding files:
 
-Single and batch decal exporting.
+| Unreal LOD | BO3 GDT property |
+| --- | --- |
+| LOD0 | `filename` |
+| LOD1 | `mediumLod` |
+| LOD2 | `lowLod` |
+| LOD3 | `lowestLod` |
+| LOD4 | `lod4File` |
+| LOD5 | `lod5File` |
+| LOD6 | `lod6File` |
+| LOD7 | `lod7File` |
 
-Automatic conversion of decals into static mesh geometry.
+### Surface Prediction
 
-Native XMODEL_BIN exporting without requiring Maya.
+Model and material names are analysed to predict surface types such as wood, metal, glass, water, foliage, dirt and sand. Unknown surfaces default to concrete. Gloss values are adjusted according to the predicted surface to avoid excessively glossy ordinary props.
 
-Optional FBX and OBJ/MTL exporting for external editing.
+## Texture Porter
 
-Automatic UV generation.
+Convert selected Unreal materials or matching texture sets into BO3-compatible brush materials for Radiant.
 
-Material texture baking and PNG conversion.
+- Single and batch exporting from the Content Browser.
+- Automatic matching of related texture maps by filename and source directory.
+- Selectable texture resolution and surface type.
+- Custom material prefixes and surface-dependent gloss settings.
+- PNG conversion and automatic material/image GDT generation.
+- Alpha preservation and exclusion of unnecessary 1×1 textures.
+- Unique material and image names and drag-and-drop packaging.
 
-Transparency preserved within the base colour alpha channel.
+### Supported Resolutions
 
-Automatic height-map generation.
+128 × 128, 256 × 256, 512 × 512, 1024 × 1024, 2048 × 2048 and 4096 × 4096.
 
-Normal-map generation when a suitable normal map is unavailable.
+### Texture Recognition
 
-Automatic exclusion of unnecessary 1×1 textures.
+| Texture type | Naming examples |
+| --- | --- |
+| Base colour | `_basecolor`, `_albedo`, `_diffuse`, `_d` |
+| Normal | `_normal`, `_normalmap`, `_n` |
+| Roughness | `_roughness`, `_r` |
+| Metallic | `_metallic`, `_m` |
+| Specular | `_specular` |
+| Height | `_height` |
+| Ambient occlusion | `_ao` |
+| Packed maps | `_orm` |
+| Opacity | `_opacity` |
+| Transparency | `_transparency` |
 
-No separate opacity or transparency textures.
+Colour and normal maps are automatically registered and assigned in the GDT. Additional available maps are exported for manual material editing. Opacity and transparency inputs are combined into the colour alpha channel rather than exported separately.
 
-Automatic material, image and XModel GDT generation.
+## Automatic Asset Naming
 
-One shared GDT per export batch.
+CoDExport generates short, lowercase names for models, materials, image assets, texture files and LOD files. Custom prefixes and suffixes are available where applicable. Unique identifiers and collision checks reduce naming conflicts within batches and between exports.
 
-Custom GDT and package folder names.
+Examples:
 
-Automatic resetting of exported model position and rotation to zero.
-
-Original decal dimensions preserved.
-
-Decal Categories
-
-Organise exported decals using predefined categories, including:
-
-Water
-
-Oil
-
-Blood
-
-Foliage
-
-Cracks
-
-Dirt
-
-Mud
-
-Rust
-
-Damage
-
-Grime
-
-Paint
-
-Graffiti
-
-Stains
-
-Debris
-
-Snow
-
-Other
-
-Each category is automatically incorporated into the generated asset names.
-
-Material Configuration
-
-Decal materials are automatically configured using BO3-compatible lit_transparent material settings, static decal sorting and named image asset references.
-
-Static Mesh Exporter
-
-Export static meshes directly from Unreal Engine into Black Ops III's native XMODEL_BIN format, bypassing the traditional Maya conversion workflow.
-
-Features
-
-Single and batch static mesh exporting.
-
-Export directly from the World Outliner or Content Browser.
-
-Native XMODEL_BIN version 7 generation.
-
-Multiple material slot support.
-
-Actor material override support.
-
-Original mesh geometry and triangulation.
-
-Vertex normals, vertex colours and UV coordinates.
-
-Original mesh pivot preservation.
-
-Automatic centimetre-to-inch unit conversion.
-
-Automatic material baking.
-
-PNG texture generation.
-
-Automatic material and image asset registration.
-
-Opaque and transparent material detection.
-
-Custom asset prefixes and suffixes.
-
-Automatic surface-type prediction.
-
-Concrete fallback when a surface type cannot be identified.
-
-Surface-dependent custom gloss settings.
-
-Automatic XModel and material GDT generation.
-
-Organised drag-and-drop export packages.
-
-LOD Support
-
-The Static Mesh Exporter supports exporting up to eight available levels of detail per model.
-
-LOD exporting is optional and can be enabled before export. Only available LODs are exported, and all LODs share their corresponding material and texture assets.
-
-The generated XModel GDT automatically assigns the appropriate LOD files.
-
-LOD
-
-GDT Property
-
-LOD0
-
-filename
-
-LOD1
-
-mediumLod
-
-LOD2
-
-lowLod
-
-LOD3
-
-lowestLod
-
-LOD4
-
-lod4File
-
-LOD5
-
-lod5File
-
-LOD6
-
-lod6File
-
-LOD7
-
-lod7File
-
-Intelligent Surface Prediction
-
-CoDExport analyses model and material names to predict suitable surface types, helping reduce the amount of manual configuration required in APE.
-
-Surface types include concrete, wood, metal, glass, water, foliage, dirt, sand and more.
-
-Custom gloss settings are automatically adjusted according to the predicted surface. Non-liquid surfaces use more conservative maximum gloss values between 4 and 6, preventing excessively glossy materials.
-
-Texture Porter
-
-The Texture Porter converts Unreal Engine textures and materials into BO3-compatible materials for use on brushes and surfaces within Radiant.
-
-This tool is designed to simplify the process of importing large texture collections without manually creating individual image and material assets in APE.
-
-Features
-
-Single and batch material exporting.
-
-Direct texture asset exporting.
-
-Automatic matching of related texture maps.
-
-User-selectable texture resolution.
-
-User-selectable surface type.
-
-Custom material prefixes.
-
-Automatic surface-dependent gloss configuration.
-
-Automatic PNG texture conversion.
-
-Automatic material and image GDT generation.
-
-Alpha-channel preservation.
-
-Automatic exclusion of unnecessary textures.
-
-Unique material and image naming.
-
-Drag-and-drop BO3 export packages.
-
-Supported Export Resolutions
-
-128 × 128
-
-256 × 256
-
-512 × 512
-
-1024 × 1024
-
-2048 × 2048
-
-4096 × 4096
-
-Automatic Texture Recognition
-
-The Texture Porter recognises common texture naming conventions and groups related images together.
-
-Texture Type
-
-Supported Naming Examples
-
-Base Colour
-
-_basecolor, _albedo, _diffuse, _d
-
-Normal
-
-_normal, _normalmap, _n
-
-Roughness
-
-_roughness, _r
-
-Metallic
-
-_metallic, _m
-
-Specular
-
-_specular
-
-Height
-
-_height
-
-Ambient Occlusion
-
-_ao
-
-Packed Maps
-
-_orm
-
-Opacity
-
-_opacity
-
-Transparency
-
-_transparency
-
-Colour and normal maps are automatically registered and assigned within the generated GDT. Additional maps are exported where available for further material editing.
-
-Opacity and transparency inputs are combined into the colour texture's alpha channel rather than exported as separate images.
-
-Automatic Asset Naming
-
-CoDExport automatically generates short, lowercase and unique asset names to reduce naming conflicts and avoid unnecessarily long asset names in APE.
-
-The naming system applies to:
-
-XModels
-
-Materials
-
-Image assets
-
-Texture files
-
-LOD files
-
-Custom prefixes and suffixes provide additional control over asset organisation.
-
-Example names:
-
+```text
 decal_water_a1b2c3d4e5f6
 decal_blood_e7f8a9b0c1d2
 dz_x_a1b2c3d4e5f6_prop
 dz_concrete_01_a12b34c56d
 dz_wood_02_e78f90a12b
+```
 
-Collision checks and unique identifiers help prevent duplicate names within export batches and reduce conflicts between separate exports.
+## Automatic GDT Generation
 
-Automatic GDT Generation
+Depending on the selected exporter, generated GDTs include XModel, material and image assets, LOD assignments, surface and material types, custom gloss, image semantics, compression, transparency settings and model/texture paths. Materials reference named image assets rather than raw PNG paths. Each batch uses a shared GDT.
 
-CoDExport automatically generates GDT files containing the relevant asset definitions and references.
+## Export Package Structure
 
-Depending on the selected exporter, this includes:
+Model and decal exports use dedicated package directories:
 
-XModel assets.
-
-Material assets.
-
-Image assets.
-
-LOD file assignments.
-
-Surface types.
-
-Material types.
-
-Custom gloss settings.
-
-Texture compression settings.
-
-Image semantics.
-
-Transparency settings.
-
-Texture paths.
-
-Model paths.
-
-Image assets are registered individually and referenced by their asset names rather than linking material properties directly to raw PNG paths.
-
-Each export batch is organised into a shared GDT, reducing unnecessary file clutter.
-
-Export Package Structure
-
-Model and decal exports are organised into dedicated package directories.
-
+```text
 model_export/
 └── custom_package/
     ├── textures/
@@ -374,47 +130,40 @@ model_export/
     │   └── asset_lod2.xmodel_bin
     └── gdt/
         └── asset_pack.gdt
+```
 
-Texture Porter exports use a BO3-style texture directory:
+Static mesh packages also provide a GDT copy in `source_data` for APE discovery. Register only one copy of the GDT.
 
+Texture Porter packages use the conventional BO3 texture directory:
+
+```text
 texture_assets/
 └── custom_texture_package/
     ├── asset_c.png
     └── asset_n.png
-
 source_data/
 └── texture_pack.gdt
+```
 
-Export contents vary depending on the selected tool and available asset data.
+Export contents vary by tool and available asset data. Copy the relevant package folders into the BO3 installation and verify assets in APE before use in Radiant.
 
-Installation
+## Installation
 
-Requirements
+### Requirements
 
-Unreal Engine 5.5
+- Unreal Engine 5.5
+- Visual Studio C++ build tools compatible with UE5.5
+- Call of Duty: Black Ops III Mod Tools
 
-Visual Studio C++ build tools compatible with UE5.5
+### Instructions
 
-Call of Duty: Black Ops III Mod Tools
+1. Download the latest CoDExport release ZIP.
+2. Extract the archive into your Unreal project’s `Plugins` directory.
+3. Launch your project and allow Unreal Engine to compile the plugin if prompted.
+4. Enable CoDExport in the Plugins menu if necessary.
+5. Access the tools from the CoDExport toolbar or top-level menu.
 
-Installation Instructions
-
-Download the latest CoDExport release.
-
-Extract the ZIP archive.
-
-Copy the CoDExport folder into your Unreal Engine project's Plugins directory.
-
-Launch your Unreal Engine project.
-
-Allow Unreal Engine to compile the plugin when prompted.
-
-Enable CoDExport through the Plugins menu if necessary.
-
-Access the exporter through the CoDExport toolbar or top-level menu.
-
-Your project directory should look like this:
-
+```text
 YourProject/
 ├── Content/
 ├── Config/
@@ -424,95 +173,47 @@ YourProject/
 │       ├── Source/
 │       └── Resources/
 └── YourProject.uproject
+```
 
-When upgrading from an older version, remove the previous plugin folder before installing the new release. Do not install CoDExport alongside the original DecalMeshExporter plugin.
+When upgrading, close Unreal Engine and remove the previous plugin folder before installing the new release. Do not install CoDExport alongside the original DecalMeshExporter plugin. Update any old plugin references in your `.uproject` file if needed.
 
-Why Use CoDExport?
+## Why Use CoDExport?
 
-Traditional asset porting can involve multiple applications, repetitive material configuration and manual GDT creation.
+Traditional asset porting often involves multiple applications, repetitive texture conversion, manual material configuration and GDT creation. CoDExport brings these steps into a unified Unreal Engine workflow, reducing repetitive work and improving asset organisation so map creators can spend more time building maps.
 
-CoDExport combines these processes into a single Unreal Engine workflow.
+## v0.4.2 Release Changelog
 
-No Maya installation required for native XMODEL_BIN exporting.
+- Added main toolbar integration and a dedicated top-level menu.
+- Introduced the Texture Porter with selectable resolutions and texture set recognition.
+- Added configurable texture material prefixes.
+- Added optional static mesh exporting with up to eight LODs.
+- Added surface-type prediction and concrete fallback.
+- Improved custom gloss settings and asset organisation.
+- Retained the existing decal export workflow and UE5.5 dependency fixes.
 
-Less time spent manually creating GDT assets.
+## Known Limitations
 
-Reduced repetitive texture conversion.
+CoDExport is under active development.
 
-Consistent naming across large asset collections.
+- Complex, procedural and scene-dependent Unreal shaders may require manual adjustment in BO3.
+- Generated height maps are approximations of surface depth.
+- Decals are converted into flat cards rather than conforming to surrounding geometry.
+- Nanite meshes may export fallback render geometry.
+- Skeletal meshes, animations, instanced static meshes and dedicated collision mesh exporting are not currently supported.
+- Static mesh exporting currently uses UV channel 0.
+- Additional material maps may require manual assignment in APE.
+- Texture Porter direct texture conversion currently supports BGRA8 and G8 source formats.
+- Surface prediction is name-based and may require correction.
+- Unique identifiers cannot be checked against an unseen APE database.
+- Compatibility outside UE5.5 is not guaranteed.
+- New v0.4.2 functionality requires further compilation and runtime testing in Unreal Engine and BO3 Mod Tools.
 
-Automated material configuration.
+Please report bugs, compilation errors or incorrectly exported assets through the repository's GitHub Issues page.
 
-Faster batch asset porting.
+## Disclaimer
 
-Improved organisation of exported assets.
+CoDExport is an unofficial community-developed tool and is not affiliated with Epic Games, Activision or Treyarch. Users are responsible for ensuring they have permission to export, modify and redistribute assets processed with this plugin.
 
-Fewer intermediate conversion steps.
+---
 
-The goal is to allow developers and map creators to spend more time building their maps and less time preparing assets.
-
-v0.4.2 Release Changelog
-
-Added main toolbar integration.
-
-Added a dedicated CoDExport top-level menu.
-
-Introduced the Texture Porter tool.
-
-Added optional static mesh LOD exporting.
-
-Added support for up to eight LODs per XModel.
-
-Added automatic surface-type prediction.
-
-Added concrete surface fallback.
-
-Improved custom gloss settings.
-
-Added selectable texture export resolutions.
-
-Added automatic texture set recognition.
-
-Added configurable texture material prefixes.
-
-Improved asset organisation.
-
-Retained the existing decal export workflow.
-
-Retained UE5.5 compilation dependency fixes.
-
-Known Limitations
-
-CoDExport is currently under active development.
-
-Complex Unreal Engine shaders may not translate perfectly into BO3 materials.
-
-Procedural and scene-dependent material effects may require manual adjustments.
-
-Generated height maps are approximations of surface depth.
-
-Decals are converted into flat textured geometry rather than conforming to surrounding geometry.
-
-Nanite meshes may export their fallback render geometry.
-
-Skeletal meshes and animations are not currently supported.
-
-Instanced static meshes and dedicated collision mesh exporting are not currently supported.
-
-Static mesh exporting currently uses UV channel 0.
-
-Additional material maps may require manual assignment in APE.
-
-Surface prediction is based on asset naming and may occasionally require correction.
-
-Compatibility with Unreal Engine versions other than 5.5 is not guaranteed.
-
-The latest features require further runtime testing in Unreal Engine and BO3 Mod Tools.
-
-Please report any bugs, compilation errors or incorrectly exported assets through the GitHub Issues page.
-
-Disclaimer
-
-CoDExport is an unofficial community-developed tool and is not affiliated with Epic Games, Activision or Treyarch.
-
-Users are responsible for ensuring they have permission to export, modify and redistribute any assets processed using this plugin.
+**CoDExport — From Unreal Engine to Black Ops III, with fewer steps.**
